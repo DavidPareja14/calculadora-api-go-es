@@ -1,6 +1,25 @@
 package main
 
+import (
+	"log"
+	"net/http"
+	"os"
+
+	"github.com/DavidPareja14/calculadora-api-go-es/internal/server"
+	"github.com/DavidPareja14/calculadora-api-go-es/internal/usecases"
+)
+
 func main() {
-	// Punto de entrada de la aplicación.
-	// La composición de dependencias y el servidor HTTP se configurarán en fases posteriores.
+	casoUso := usecases.NuevoCalculadoraCasoUso()
+	enrutador := server.NuevoEnrutador(casoUso)
+
+	puerto := os.Getenv("PUERTO")
+	if puerto == "" {
+		puerto = "8080"
+	}
+
+	direccion := ":" + puerto
+	if err := http.ListenAndServe(direccion, enrutador); err != nil {
+		log.Fatalf("No se pudo iniciar el servidor en el puerto %s: %v", puerto, err)
+	}
 }
