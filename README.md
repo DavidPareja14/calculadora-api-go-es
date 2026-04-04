@@ -128,3 +128,33 @@ Incluye pruebas unitarias del caso de uso `Calcular` y pruebas HTTP con `net/htt
 ## Especificación
 
 El comportamiento detallado se describe en `docs/especificacion_calculadora_api.md`.
+
+## Prompt en español
+
+-> El siguiente prompt fue el que utilicé para crear la aplicación.
+
+Implementa el proyecto siguiendo exactamente la especificación definida en:
+
+`docs/especificacion_calculadora_api.md`
+
+Reglas obligatorias:
+- Todo debe quedar en español (README, errores, respuestas JSON, comentarios).
+- Usar Clean Architecture.
+- Usar Chi (`github.com/go-chi/chi/v5`).
+- Incluir tests.
+- Incluir Dockerfile.
+- Incluir README.
+
+Implementa por fases obligatorias:
+1. Estructura base del proyecto.
+2. Dominio y caso de uso `Calcular`.
+3. Handlers y rutas HTTP.
+4. Pruebas.
+5. Dockerfile y README.
+
+Al finalizar cada fase:
+- detente inmediatamente,
+- no expliques nada adicional,
+- solo responde: "Fase X completada. Escribe 'continúa' para seguir."
+
+No continúes con la siguiente fase hasta que yo diga: "continúa".
